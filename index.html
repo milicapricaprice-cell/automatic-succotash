@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#11190f">
+<title>Milica Geluk | Football Tips</title>
+<style>
+:root{--bg:#11190f;--panel:#1c291b;--gold:#e8c85c;--lime:#d9ed43;--text:#f8f5e8;--muted:#bdc5b5;--line:#3a4934}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#304522 0,#11190f 55%);color:var(--text);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:22px 16px 18px;text-align:center;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;justify-content:center;gap:14px}.logo{width:66px;height:66px;object-fit:cover;border-radius:13px;border:1px solid #918a39;display:none}.portrait{width:56px;height:56px;object-fit:cover;border-radius:50%;border:2px solid var(--gold);display:none}
+h1{font-size:clamp(24px,7vw,36px);letter-spacing:1px;margin:0}h1 span{color:var(--gold)}.sub{font-size:11px;letter-spacing:3px;color:var(--muted);margin:6px 0 0}
+main{max-width:680px;margin:auto;padding:18px 15px 40px}.today{font-size:13px;color:var(--muted);margin:0 0 14px}
+.card{background:linear-gradient(145deg,#233321,#182419);border:1px solid var(--line);border-radius:18px;padding:17px;margin:13px 0;box-shadow:0 9px 25px #0003}
+.head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.label{font-size:12px;font-weight:900;letter-spacing:1.4px}.free{color:var(--lime)}.vip{color:var(--gold)}.pill{font-size:10px;background:#34452d;color:#edf4c9;border-radius:30px;padding:5px 9px}
+.fixture{font-size:20px;font-weight:750;margin:4px 0 12px}.line{display:flex;justify-content:space-between;gap:15px;border-top:1px solid var(--line);padding-top:10px;margin-top:9px;color:var(--muted);font-size:13px}.line strong{color:var(--text);font-size:15px}
+button{border:0;border-radius:11px;padding:12px 15px;font-weight:800;cursor:pointer}.goldbtn{background:var(--gold);color:#1a1a10;width:100%}.darkbtn{background:#2d4029;color:#f5f3e7;border:1px solid #5a704c;width:100%;margin-top:9px}
+.small{font-size:12px;line-height:1.5;color:var(--muted)}.locked{color:var(--gold)!important}
+details summary{cursor:pointer;color:var(--muted);font-weight:700;font-size:13px}
+label{display:block;color:var(--muted);font-size:12px;margin:10px 0 4px}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:9px;background:#10180f;color:white;padding:11px;font:inherit}
+input[type=file]{padding:7px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.archiveItem{border-top:1px solid var(--line);padding:10px 0;font-size:13px}.status{font-weight:800}.win{color:#b9e96a}.loss{color:#ff9b87}.pending{color:#e8c85c}
+footer{text-align:center;color:#87917f;font-size:11px;padding:0 16px 25px}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <img id="logoView" class="logo" alt="Logo Milica Geluk">
+    <div><h1>MILICA <span>GELUK</span></h1><p class="sub">FOOTBALL TIPS</p></div>
+    <img id="portraitView" class="portrait" alt="Milica Geluk">
+  </div>
+</header>
+<main>
+  <p class="today" id="today"></p>
+  <section class="card">
+    <div class="head"><span class="label free">● FREE TIP DANA</span><span class="pill">Dostupno svima</span></div>
+    <div class="fixture" id="freeFixture">Današnji tip još nije objavljen</div>
+    <div class="line"><span>Prognoza</span><strong id="freeMarket">—</strong></div>
+    <div class="line"><span>Kvota</span><strong id="freeOdds">—</strong></div>
+    <div class="line"><span>Početak utakmice</span><strong id="freeTime">—</strong></div>
+  </section>
+  <section class="card">
+    <div class="head"><span class="label vip">◆ VIP TIP DANA</span><span class="pill">Za pretplatnike</span></div>
+    <div class="fixture" id="vipFixture">VIP utakmica</div>
+    <div class="line"><span>Prognoza</span><strong class="locked">🔒 Dostupno VIP članovima</strong></div>
+    <div class="line"><span>Kvota</span><strong class="locked">🔒</strong></div>
+    <p class="small">VIP članstvo: 299 RSD mesečno. Dugme je za sada samo prikaz — naplata nije povezana.</p>
+    <button class="goldbtn" onclick="alert('Online naplata još nije aktivna. Prvo je potrebno ugovoriti prihvatljivog pružaoca platnih usluga i proveriti pravne uslove.')">VIP članstvo · 299 RSD / mesec</button>
+  </section>
+  <section class="card">
+    <div class="head"><span class="label">📊 REZULTATI I ARHIVA</span><span class="pill">Transparentna evidencija</span></div>
+    <div id="archive" class="small">Još nema unetih završenih tipova.</div>
+  </section>
+  <details class="card">
+    <summary>Administracija · uređivanje probne verzije</summary>
+    <p class="small">Ovaj demo čuva podatke samo u pregledaču na ovom uređaju. Nije javna baza, nema korisničke naloge i ne štiti VIP sadržaj. Za objavljivanje svim korisnicima biće potreban server i bezbedna administratorska prijava.</p>
+    <label>Logo brenda – izaberi sliku iz telefona</label><input id="logoFile" type="file" accept="image/*">
+    <label>Tvoja profilna fotografija – izaberi sliku iz telefona</label><input id="portraitFile" type="file" accept="image/*">
+    <h3 style="font-size:14px;color:var(--lime)">Besplatni tip</h3>
+    <label>Utakmica</label><input id="ff" placeholder="Tim A – Tim B">
+    <div class="grid"><div><label>Prognoza</label><input id="fm" placeholder="1X"></div><div><label>Kvota</label><input id="fo" placeholder="1.45"></div></div>
+    <label>Vreme početka</label><input id="ft" placeholder="18:00">
+    <h3 style="font-size:14px;color:var(--gold)">VIP tip</h3>
+    <label>Utakmica (javno se prikazuje samo naziv)</label><input id="vf" placeholder="Tim C – Tim D">
+    <div class="grid"><div><label>VIP prognoza (čuva se lokalno)</label><input id="vm" placeholder="GG"></div><div><label>VIP kvota (lokalno)</label><input id="vo" placeholder="1.80"></div></div>
+    <label>Vreme početka</label><input id="vt" placeholder="20:45">
+    <button class="darkbtn" onclick="publishDemo()">Sačuvaj današnje tipove</button>
+    <h3 style="font-size:14px;margin-top:20px">Ažuriraj rezultat poslednjeg tipa</h3>
+    <select id="result"><option value="pending">Na čekanju</option><option value="win">Dobitan</option><option value="loss">Gubitan</option><option value="void">Poništen</option></select>
+    <button class="darkbtn" onclick="updateResult()">Sačuvaj rezultat i arhivu</button>
+  </details>
+  <p class="small">Sadržaj je informativna sportska prognoza, a ne garancija dobitka. Klađenje nosi rizik gubitka novca. Samo za punoletne. Igraj odgovorno.</p>
+</main>
+<footer>© Milica Geluk · Football Tips</footer>
+<script>
+const $=id=>document.getElementById(id);
+$('today').textContent=new Date().toLocaleDateString('sr-RS',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+function imgUpload(input,view,key){$(input).addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{localStorage.setItem(key,rd.result);$(view).src=rd.result;$(view).style.display='block'};rd.readAsDataURL(f)})}
+imgUpload('logoFile','logoView','mg_logo');imgUpload('portraitFile','portraitView','mg_portrait');
+function load(){const im=localStorage.getItem('mg_logo');if(im){$('logoView').src=im;$('logoView').style.display='block'}const po=localStorage.getItem('mg_portrait');if(po){$('portraitView').src=po;$('portraitView').style.display='block'}
+const d=JSON.parse(localStorage.getItem('mg_day')||'null');if(d){$('freeFixture').textContent=d.ff;$('freeMarket').textContent=d.fm;$('freeOdds').textContent=d.fo;$('freeTime').textContent=d.ft;$('vipFixture').textContent=d.vf}
+renderArchive()}
+function publishDemo(){const d={date:new Date().toLocaleDateString('sr-RS'),ff:$('ff').value.trim(),fm:$('fm').value.trim(),fo:$('fo').value.trim(),ft:$('ft').value.trim(),vf:$('vf').value.trim(),vm:$('vm').value.trim(),vo:$('vo').value.trim(),vt:$('vt').value.trim(),result:'pending'};if(!d.ff||!d.fm||!d.fo||!d.vf||!d.vm||!d.vo){alert('Popuni utakmicu, prognozu i kvotu za oba tipa.');return}localStorage.setItem('mg_day',JSON.stringify(d));load();alert('Tipovi su sačuvani samo u ovom pregledaču.')}
+function updateResult(){const d=JSON.parse(localStorage.getItem('mg_day')||'null');if(!d){alert('Prvo unesi današnje tipove.');return}d.result=$('result').value;let a=JSON.parse(localStorage.getItem('mg_archive')||'[]');a.unshift(d);localStorage.setItem('mg_archive',JSON.stringify(a.slice(0,60)));localStorage.removeItem('mg_day');load();alert('Rezultat je dodat u lokalnu arhivu.')}
+function renderArchive(){const a=JSON.parse(localStorage.getItem('mg_archive')||'[]');if(!a.length){$('archive').textContent='Još nema unetih završenih tipova.';return}$('archive').innerHTML=a.map(x=>`<div class="archiveItem"><b>${x.date}</b> · ${escapeHtml(x.ff)} — ${escapeHtml(x.fm)} @ ${escapeHtml(x.fo)}<br><span class="status ${x.result==='win'?'win':x.result==='loss'?'loss':'pending'}">${x.result==='win'?'DOBITAN':x.result==='loss'?'GUBITAN':x.result==='void'?'PONIŠTEN':'NA ČEKANJU'}</span></div>`).join('')}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+load();
+</script>
+</body></html>
