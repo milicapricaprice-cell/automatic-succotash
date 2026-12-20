@@ -35,6 +35,11 @@ label{display:block;color:var(--muted);font-size:12px;margin:10px 0 4px}input,te
 </section>
 
 <section class="card">
+ <div class="head"><span class="label">📊 ANALIZE UTAKMICA</span><span class="pill">Analitički pregled</span></div>
+ <div id="analysisList" class="small">Još nema objavljenih analiza.</div>
+</section>
+
+<section class="card">
  <div class="head"><span class="label free">⚽ GG TIPOVI</span><span class="pill">Oba tima daju gol</span></div>
  <div id="ggList" class="small">Još nema objavljenih GG tipova.</div>
 </section>
@@ -42,11 +47,6 @@ label{display:block;color:var(--muted);font-size:12px;margin:10px 0 4px}input,te
 <section class="card">
  <div class="head"><span class="label free">🔥 3+ GOLOVA</span><span class="pill">Ukupno 3 ili više</span></div>
  <div id="overList" class="small">Još nema objavljenih tipova 3+.</div>
-</section>
-
-<section class="card">
- <div class="head"><span class="label">📊 ANALIZE UTAKMICA</span><span class="pill">Analitički pregled</span></div>
- <div id="analysisList" class="small">Još nema objavljenih analiza.</div>
 </section>
 
 <section class="card">
@@ -105,33 +105,4 @@ label{display:block;color:var(--muted);font-size:12px;margin:10px 0 4px}input,te
  <button class="darkbtn" id="saveFreeBtn">Sačuvaj besplatni tip</button>
 
  <hr style="border-color:var(--line);margin:20px 0">
- <h3>Objavi sadržaj: analiza / GG / 3+ / ostalo</h3>
- <label>Kategorija</label><select id="postCategory"><option value="analysis">Analiza utakmice</option><option value="gg">GG tip</option><option value="over">3+ golova</option><option value="other">Ostali tipovi</option></select>
- <label>Utakmica / naslov</label><input id="postFixture" placeholder="Tim A – Tim B">
- <label>Prognoza (za analizu može ostati prazno)</label><input id="postMarket" placeholder="GG, 3+, 1X...">
- <div class="grid"><div><label>Kvota (opciono)</label><input id="postOdds" placeholder="1.80"></div><div><label>Datum / vreme (opciono)</label><input id="postTime" placeholder="20:45"></div></div>
- <label>Tekst analize / obrazloženje</label><textarea id="postBody" placeholder="Unesite analizu, statistiku i obrazloženje tipa..."></textarea>
- <button class="goldbtn" id="publishPostBtn">Objavi na sajtu</button>
-
- <hr style="border-color:var(--line);margin:20px 0">
- <h3>Objavi VIP tip</h3>
- <label>Utakmica (naziv je javan)</label><input id="vf" placeholder="Tim C – Tim D">
- <div class="grid"><div><label>VIP prognoza</label><input id="vm" placeholder="GG"></div><div><label>VIP kvota</label><input id="vo" placeholder="1.80"></div></div>
- <label>Vreme početka</label><input id="vt" placeholder="20:45">
- <button class="goldbtn" id="saveVipBtn">Sačuvaj VIP tip</button>
-
- <hr style="border-color:var(--line);margin:20px 0">
- <h3>Zahtevi za članstvo</h3><div id="adminRequests" class="small">Učitavam…</div>
- <p class="small">Odobravanje aktivira članstvo na 7 dana od trenutka odobrenja.</p>
-</section>
-
-<p class="small">Sadržaj je informativna sportska prognoza, a ne garancija dobitka. Klađenje nosi rizik gubitka novca. Samo za punoletne. Igraj odgovorno.</p>
-</main>
-<footer>© Milica Geluk · Football Tips</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-(async function initApp(){
-if(!window.supabase || !window.supabase.createClient){const e=document.getElementById("message");e.textContent="Biblioteka za povezivanje nije učitana. Proverite internet vezu i osvežite stranicu.";e.className="notice error";return;}
-const createClient = window.supabase.createClient;
-const SUPABASE_URL = 'https://qgwyohdbiojdstxf
+ <h3>Objavi sadržaj: analiza / GG / 3+ / ostalo</
