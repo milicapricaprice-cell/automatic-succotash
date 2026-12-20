@@ -35,11 +35,6 @@ label{display:block;color:var(--muted);font-size:12px;margin:10px 0 4px}input,te
 </section>
 
 <section class="card">
- <div class="head"><span class="label">📊 ANALIZE UTAKMICA</span><span class="pill">Analitički pregled</span></div>
- <div id="analysisList" class="small">Još nema objavljenih analiza.</div>
-</section>
-
-<section class="card">
  <div class="head"><span class="label free">⚽ GG TIPOVI</span><span class="pill">Oba tima daju gol</span></div>
  <div id="ggList" class="small">Još nema objavljenih GG tipova.</div>
 </section>
@@ -47,6 +42,11 @@ label{display:block;color:var(--muted);font-size:12px;margin:10px 0 4px}input,te
 <section class="card">
  <div class="head"><span class="label free">🔥 3+ GOLOVA</span><span class="pill">Ukupno 3 ili više</span></div>
  <div id="overList" class="small">Još nema objavljenih tipova 3+.</div>
+</section>
+
+<section class="card">
+ <div class="head"><span class="label">📊 ANALIZE UTAKMICA</span><span class="pill">Analitički pregled</span></div>
+ <div id="analysisList" class="small">Još nema objavljenih analiza.</div>
 </section>
 
 <section class="card">
@@ -134,122 +134,4 @@ label{display:block;color:var(--muted);font-size:12px;margin:10px 0 4px}input,te
 (async function initApp(){
 if(!window.supabase || !window.supabase.createClient){const e=document.getElementById("message");e.textContent="Biblioteka za povezivanje nije učitana. Proverite internet vezu i osvežite stranicu.";e.className="notice error";return;}
 const createClient = window.supabase.createClient;
-const SUPABASE_URL = 'https://qgwyohdbiojdstxfijbr.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_RniLfCZusyFYAeWxpMuTzA_vCGooIua';
-const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-const $ = id => document.getElementById(id);
-let currentUser = null, isAdmin = false;
-$('today').textContent = new Date().toLocaleDateString('sr-RS',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-function message(t,type=''){const e=$('message');e.textContent=t;e.className='notice '+type}
-function clearMessage(){$('message').className='notice hidden'}
-function safe(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function showAuth(user){
- currentUser=user;$('authForms').classList.toggle('hidden',!!user);$('signedIn').classList.toggle('hidden',!user);
- $('authState').textContent=user?'Prijavljeni ste':'Niste prijavljeni';$('signedEmail').textContent=user?.email||'';
- $('paymentCard').classList.toggle('hidden',!user);
- if(!user){$('vipLocked').classList.remove('hidden');$('vipUnlocked').classList.add('hidden');$('adminPanel').classList.add('hidden');isAdmin=false}
-}
-function renderPosts(rows){
- const groups={analysis:[],gg:[],over:[],other:[]};
- (rows||[]).forEach(r=>{if(groups[r.category])groups[r.category].push(r)});
- const targets={analysis:'analysisList',gg:'ggList',over:'overList',other:'otherList'};
- const empty={analysis:'Još nema objavljenih analiza.',gg:'Još nema objavljenih GG tipova.',over:'Još nema objavljenih tipova 3+.',other:'Još nema objavljenih ostalih tipova.'};
- Object.keys(groups).forEach(k=>{$(targets[k]).innerHTML=groups[k].length?groups[k].map(r=>`<div class="item"><b>${safe(r.fixture)}</b>${r.market?`<div>Prognoza: <b>${safe(r.market)}</b></div>`:''}${r.odds?`<div>Kvota: ${safe(r.odds)}</div>`:''}${r.start_time?`<div>Vreme: ${safe(r.start_time)}</div>`:''}${r.body?`<p>${safe(r.body).replace(/\n/g,'<br>')}</p>`:''}</div>`).join(''):empty[k]})
-}
-async function loadTips(){
- const {data:free,error:fe}=await supabase.from('free_tips').select('*').order('created_at',{ascending:false}).limit(1).maybeSingle();
- if(fe)console.error(fe);else if(free){$('freeFixture').textContent=free.fixture;$('freeMarket').textContent=free.market;$('freeOdds').textContent=free.odds;$('freeTime').textContent=free.start_time||'—'}
- const {data:posts,error:pe}=await supabase.from('content_posts').select('*').order('created_at',{ascending:false}).limit(100);
- if(pe){console.error(pe);['analysisList','ggList','overList','otherList'].forEach(id=>$(id).textContent='Sadržaj trenutno nije dostupan. Proverite SQL podešavanje.')}else renderPosts(posts);
- const {data:archive,error:ae}=await supabase.from('tip_archive').select('*').order('created_at',{ascending:false}).limit(50);
- if(!ae)$('archive').innerHTML=archive?.length?archive.map(x=>`<div class="item"><b>${safe(new Date(x.created_at).toLocaleDateString('sr-RS'))}</b> · ${safe(x.fixture)} — ${safe(x.market)} @ ${safe(x.odds)}<br><b>${safe(x.result)}</b></div>`).join(''):'Još nema unetih završenih tipova.';
- if(currentUser)await loadVipTip();
-}
-async function loadVipTip(){
- const {data:profile,error}=await supabase.from('profiles').select('role,membership_expires_at').eq('id',currentUser.id).maybeSingle();
- if(error)return;
- const exp=profile?.membership_expires_at?new Date(profile.membership_expires_at):null;
- if(profile?.role==='admin'||(exp&&exp>new Date())){
-  const {data:vip}=await supabase.from('vip_tips').select('*').order('created_at',{ascending:false}).limit(1).maybeSingle();
-  if(vip){$('vipFixture').textContent=vip.fixture;$('vipMarket').textContent=vip.market;$('vipOdds').textContent=vip.odds;$('vipTime').textContent=vip.start_time||'—'}
- }
-}
-async function loadMembership(){
- if(!currentUser)return;
- const {data:p,error}=await supabase.from('profiles').select('role,membership_expires_at').eq('id',currentUser.id).maybeSingle();
- if(error){message('Nije moguće učitati profil. Proverite SQL podešavanje.','error');return}
- isAdmin=p?.role==='admin';$('adminPanel').classList.toggle('hidden',!isAdmin);
- const exp=p?.membership_expires_at?new Date(p.membership_expires_at):null,active=exp&&exp>new Date();
- $('membershipState').textContent=isAdmin?'Administratorski nalog.':active?`VIP članstvo aktivno do ${exp.toLocaleString('sr-RS')}.`:'VIP članstvo nije aktivno.';
- $('vipLocked').classList.toggle('hidden',!!active||isAdmin);$('vipUnlocked').classList.toggle('hidden',!active&&!isAdmin);
- await loadMyRequests();if(isAdmin)await loadAdminRequests();await loadVipTip()
-}
-async function loadMyRequests(){
- const {data,error}=await supabase.from('membership_requests').select('created_at,status,admin_note').order('created_at',{ascending:false}).limit(5);
- if(error)return;
- $('myRequests').innerHTML=data?.length?'<p><b>Moji zahtevi:</b></p>'+data.map(r=>`<div class="item">${safe(new Date(r.created_at).toLocaleString('sr-RS'))} — <b>${safe(r.status)}</b>${r.admin_note?' · '+safe(r.admin_note):''}</div>`).join(''):''
-}
-async function loadAdminRequests(){
- const {data,error}=await supabase.from('membership_requests').select('id,user_id,payment_info,created_at,status').eq('status','pending').order('created_at',{ascending:true});
- if(error){$('adminRequests').textContent='Greška pri učitavanju zahteva.';return}
- $('adminRequests').innerHTML=data?.length?data.map(r=>`<div class="item"><b>${safe(r.user_id)}</b><br>${safe(r.payment_info)}<br>${safe(new Date(r.created_at).toLocaleString('sr-RS'))}<button class="goldbtn" data-approve="${r.id}">Odobri 7 dana</button><button class="darkbtn danger" data-reject="${r.id}">Odbij zahtev</button></div>`).join(''):'Nema zahteva na čekanju.';
- document.querySelectorAll('[data-approve]').forEach(b=>b.addEventListener('click',()=>reviewRequest(b.dataset.approve,'approved')));
- document.querySelectorAll('[data-reject]').forEach(b=>b.addEventListener('click',()=>reviewRequest(b.dataset.reject,'rejected')))
-}
-async function reviewRequest(id,status){
- if(status==='approved'){
-  const {data:req,error:reqError}=await supabase.from('membership_requests').select('user_id').eq('id',id).maybeSingle();
-  if(reqError||!req){message('Ne mogu da pronađem zahtev: '+(reqError?.message||''),'error');return}
-  const expires=new Date(Date.now()+7*24*60*60*1000).toISOString();
-  const {error:profileError}=await supabase.from('profiles').update({membership_expires_at:expires}).eq('id',req.user_id);
-  if(profileError){message('Zahtev nije aktiviran: '+profileError.message,'error');return}
- }
- const {error}=await supabase.from('membership_requests').update({status,reviewed_at:new Date().toISOString()}).eq('id',id);
- if(error){message('Ažuriranje nije uspelo: '+error.message,'error');return}
- message(status==='approved'?'Zahtev je odobren i članstvo je aktivirano na 7 dana.':'Zahtev je odbijen.','success');await loadAdminRequests();await loadMembership()
-}
-$('signupBtn').addEventListener('click',async()=>{
- clearMessage();const email=$('signupEmail').value.trim(),password=$('signupPassword').value;
- if(!email||password.length<6){message('Unesite ispravan email i lozinku od najmanje 6 znakova.','error');return}
- const {data,error}=await supabase.auth.signUp({email,password});
- if(error){message(error.message,'error');return}
- if(data.session){showAuth(data.user);await loadMembership();message('Nalog je napravljen.','success')}
- else message('Nalog je napravljen. Proverite email i potvrdite registraciju, pa se prijavite.','success')
-});
-$('loginBtn').addEventListener('click',async()=>{
- clearMessage();const {data,error}=await supabase.auth.signInWithPassword({email:$('loginEmail').value.trim(),password:$('loginPassword').value});
- if(error){message(error.message,'error');return}showAuth(data.user);await loadMembership();await loadTips();message('Uspešno ste prijavljeni.','success')
-});
-$('logoutBtn').addEventListener('click',async()=>{await supabase.auth.signOut();showAuth(null);message('Odjavljeni ste.')});
-$('requestBtn').addEventListener('click',async()=>{
- const info=$('paymentInfo').value.trim();if(!info){message('Unesite podatke o uplati.','error');return}
- const {error}=await supabase.from('membership_requests').insert({payment_info:info});
- if(error){message('Zahtev nije poslat: '+error.message,'error');return}
- $('paymentInfo').value='';message('Zahtev je poslat. VIP pristup se aktivira nakon ručne provere.','success');await loadMyRequests()
-});
-$('saveFreeBtn').addEventListener('click',async()=>{
- const row={fixture:$('ff').value.trim(),market:$('fm').value.trim(),odds:$('fo').value.trim(),start_time:$('ft').value.trim()};
- if(!row.fixture||!row.market||!row.odds){message('Popunite utakmicu, prognozu i kvotu.','error');return}
- const {error}=await supabase.from('free_tips').insert(row);if(error){message(error.message,'error');return}
- message('Besplatni tip je objavljen.','success');await loadTips()
-});
-$('publishPostBtn').addEventListener('click',async()=>{
- const row={category:$('postCategory').value,fixture:$('postFixture').value.trim(),market:$('postMarket').value.trim()||null,odds:$('postOdds').value.trim()||null,start_time:$('postTime').value.trim()||null,body:$('postBody').value.trim()||null};
- if(!row.fixture){message('Unesite utakmicu ili naslov.','error');return}
- const {error}=await supabase.from('content_posts').insert(row);
- if(error){message('Objava nije uspela: '+error.message,'error');return}
- ['postFixture','postMarket','postOdds','postTime','postBody'].forEach(id=>$(id).value='');message('Sadržaj je objavljen.','success');await loadTips()
-});
-$('saveVipBtn').addEventListener('click',async()=>{
- const row={fixture:$('vf').value.trim(),market:$('vm').value.trim(),odds:$('vo').value.trim(),start_time:$('vt').value.trim()};
- if(!row.fixture||!row.market||!row.odds){message('Popunite utakmicu, prognozu i kvotu.','error');return}
- const {error}=await supabase.from('vip_tips').insert(row);if(error){message(error.message,'error');return}
- message('VIP tip je sačuvan.','success');await loadTips()
-});
-const {data:{session}}=await supabase.auth.getSession();
-if(session){showAuth(session.user);await loadMembership()}else showAuth(null);
-await loadTips();
-supabase.auth.onAuthStateChange((_event,session)=>{showAuth(session?.user||null);if(session?.user)setTimeout(()=>loadMembership(),0)});
-})().catch(err=>{console.error(err);const e=document.getElementById('message');if(e){e.textContent='Greška pri pokretanju sajta: '+(err?.message||err);e.className='notice error';}});
-</script>
-</body></html>
+const SUPABASE_URL = 'https://qgwyohdbiojdstxf
