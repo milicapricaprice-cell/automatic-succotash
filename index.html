@@ -129,8 +129,11 @@ label{display:block;color:var(--muted);font-size:12px;margin:10px 0 4px}input,te
 </main>
 <footer>© Milica Geluk · Football Tips</footer>
 
-<script type="module">
-import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(async function initApp(){
+if(!window.supabase || !window.supabase.createClient){const e=document.getElementById("message");e.textContent="Biblioteka za povezivanje nije učitana. Proverite internet vezu i osvežite stranicu.";e.className="notice error";return;}
+const createClient = window.supabase.createClient;
 const SUPABASE_URL = 'https://qgwyohdbiojdstxfijbr.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_RniLfCZusyFYAeWxpMuTzA_vCGooIua';
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
@@ -194,9 +197,16 @@ async function loadAdminRequests(){
  document.querySelectorAll('[data-reject]').forEach(b=>b.addEventListener('click',()=>reviewRequest(b.dataset.reject,'rejected')))
 }
 async function reviewRequest(id,status){
+ if(status==='approved'){
+  const {data:req,error:reqError}=await supabase.from('membership_requests').select('user_id').eq('id',id).maybeSingle();
+  if(reqError||!req){message('Ne mogu da pronađem zahtev: '+(reqError?.message||''),'error');return}
+  const expires=new Date(Date.now()+7*24*60*60*1000).toISOString();
+  const {error:profileError}=await supabase.from('profiles').update({membership_expires_at:expires}).eq('id',req.user_id);
+  if(profileError){message('Zahtev nije aktiviran: '+profileError.message,'error');return}
+ }
  const {error}=await supabase.from('membership_requests').update({status,reviewed_at:new Date().toISOString()}).eq('id',id);
  if(error){message('Ažuriranje nije uspelo: '+error.message,'error');return}
- message(status==='approved'?'Zahtev je odobren.':'Zahtev je odbijen.','success');await loadAdminRequests();await loadMembership()
+ message(status==='approved'?'Zahtev je odobren i članstvo je aktivirano na 7 dana.':'Zahtev je odbijen.','success');await loadAdminRequests();await loadMembership()
 }
 $('signupBtn').addEventListener('click',async()=>{
  clearMessage();const email=$('signupEmail').value.trim(),password=$('signupPassword').value;
@@ -240,5 +250,6 @@ const {data:{session}}=await supabase.auth.getSession();
 if(session){showAuth(session.user);await loadMembership()}else showAuth(null);
 await loadTips();
 supabase.auth.onAuthStateChange((_event,session)=>{showAuth(session?.user||null);if(session?.user)setTimeout(()=>loadMembership(),0)});
+})().catch(err=>{console.error(err);const e=document.getElementById('message');if(e){e.textContent='Greška pri pokretanju sajta: '+(err?.message||err);e.className='notice error';}});
 </script>
 </body></html>
