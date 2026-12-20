@@ -6,86 +6,208 @@
 <meta name="theme-color" content="#11190f">
 <title>Milica Geluk | Football Tips</title>
 <style>
-:root{--bg:#11190f;--panel:#1c291b;--gold:#e8c85c;--lime:#d9ed43;--text:#f8f5e8;--muted:#bdc5b5;--line:#3a4934}
+:root{--bg:#11190f;--panel:#1c291b;--gold:#e8c85c;--lime:#d9ed43;--text:#f8f5e8;--muted:#bdc5b5;--line:#3a4934;--red:#ff9b87}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#304522 0,#11190f 55%);color:var(--text);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
-header{padding:22px 16px 18px;text-align:center;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;justify-content:center;gap:14px}.logo{width:66px;height:66px;object-fit:cover;border-radius:13px;border:1px solid #918a39;display:none}.portrait{width:56px;height:56px;object-fit:cover;border-radius:50%;border:2px solid var(--gold);display:none}
-h1{font-size:clamp(24px,7vw,36px);letter-spacing:1px;margin:0}h1 span{color:var(--gold)}.sub{font-size:11px;letter-spacing:3px;color:var(--muted);margin:6px 0 0}
+header{padding:22px 16px 18px;text-align:center;border-bottom:1px solid var(--line)}h1{font-size:clamp(24px,7vw,36px);letter-spacing:1px;margin:0}h1 span{color:var(--gold)}.sub{font-size:11px;letter-spacing:3px;color:var(--muted);margin:6px 0 0}
 main{max-width:680px;margin:auto;padding:18px 15px 40px}.today{font-size:13px;color:var(--muted);margin:0 0 14px}
 .card{background:linear-gradient(145deg,#233321,#182419);border:1px solid var(--line);border-radius:18px;padding:17px;margin:13px 0;box-shadow:0 9px 25px #0003}
 .head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.label{font-size:12px;font-weight:900;letter-spacing:1.4px}.free{color:var(--lime)}.vip{color:var(--gold)}.pill{font-size:10px;background:#34452d;color:#edf4c9;border-radius:30px;padding:5px 9px}
 .fixture{font-size:20px;font-weight:750;margin:4px 0 12px}.line{display:flex;justify-content:space-between;gap:15px;border-top:1px solid var(--line);padding-top:10px;margin-top:9px;color:var(--muted);font-size:13px}.line strong{color:var(--text);font-size:15px}
-button{border:0;border-radius:11px;padding:12px 15px;font-weight:800;cursor:pointer}.goldbtn{background:var(--gold);color:#1a1a10;width:100%}.darkbtn{background:#2d4029;color:#f5f3e7;border:1px solid #5a704c;width:100%;margin-top:9px}
+button{border:0;border-radius:11px;padding:12px 15px;font-weight:800;cursor:pointer}.goldbtn{background:var(--gold);color:#1a1a10;width:100%}.darkbtn{background:#2d4029;color:#f5f3e7;border:1px solid #5a704c;width:100%;margin-top:9px}.danger{background:#63372f;color:white}
 .small{font-size:12px;line-height:1.5;color:var(--muted)}.locked{color:var(--gold)!important}
-details summary{cursor:pointer;color:var(--muted);font-weight:700;font-size:13px}
-label{display:block;color:var(--muted);font-size:12px;margin:10px 0 4px}
-input,select,textarea{width:100%;border:1px solid var(--line);border-radius:9px;background:#10180f;color:white;padding:11px;font:inherit}
-input[type=file]{padding:7px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.archiveItem{border-top:1px solid var(--line);padding:10px 0;font-size:13px}.status{font-weight:800}.win{color:#b9e96a}.loss{color:#ff9b87}.pending{color:#e8c85c}
-footer{text-align:center;color:#87917f;font-size:11px;padding:0 16px 25px}
+label{display:block;color:var(--muted);font-size:12px;margin:10px 0 4px}input,textarea{width:100%;border:1px solid var(--line);border-radius:9px;background:#10180f;color:white;padding:11px;font:inherit}textarea{min-height:75px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hidden{display:none!important}.notice{padding:10px;border-radius:10px;background:#34452d;margin:10px 0;font-size:13px}.error{background:#56342d;color:#ffe2da}.success{background:#29452a;color:#e6ffdc}.item{border-top:1px solid var(--line);padding:12px 0;font-size:13px}.item button{margin-top:8px}.muted{color:var(--muted)}footer{text-align:center;color:#87917f;font-size:11px;padding:0 16px 25px}
+@media(max-width:420px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header>
-  <div class="brand">
-    <img id="logoView" class="logo" alt="Logo Milica Geluk">
-    <div><h1>MILICA <span>GELUK</span></h1><p class="sub">FOOTBALL TIPS</p></div>
-    <img id="portraitView" class="portrait" alt="Milica Geluk">
-  </div>
-</header>
+<header><h1>MILICA <span>GELUK</span></h1><p class="sub">FOOTBALL TIPS</p></header>
 <main>
-  <p class="today" id="today"></p>
-  <section class="card">
-    <div class="head"><span class="label free">● FREE TIP DANA</span><span class="pill">Dostupno svima</span></div>
-    <div class="fixture" id="freeFixture">Današnji tip još nije objavljen</div>
-    <div class="line"><span>Prognoza</span><strong id="freeMarket">—</strong></div>
-    <div class="line"><span>Kvota</span><strong id="freeOdds">—</strong></div>
-    <div class="line"><span>Početak utakmice</span><strong id="freeTime">—</strong></div>
-  </section>
-  <section class="card">
-    <div class="head"><span class="label vip">◆ VIP TIP DANA</span><span class="pill">Za pretplatnike</span></div>
-    <div class="fixture" id="vipFixture">VIP utakmica</div>
-    <div class="line"><span>Prognoza</span><strong class="locked">🔒 Dostupno VIP članovima</strong></div>
-    <div class="line"><span>Kvota</span><strong class="locked">🔒</strong></div>
-    <p class="small">VIP članstvo: 299 RSD nedeljno. Naplata i automatsko odobravanje pristupa još nisu povezani.</p>
-    <button class="goldbtn" onclick="alert('Uplata se trenutno proverava ručno. VIP pristup još nije povezan sa korisničkim nalozima.')">VIP članstvo · 299 RSD / nedeljno</button>
-  </section>
-  <section class="card">
-    <div class="head"><span class="label">📊 REZULTATI I ARHIVA</span><span class="pill">Transparentna evidencija</span></div>
-    <div id="archive" class="small">Još nema unetih završenih tipova.</div>
-  </section>
-  <details class="card">
-    <summary>Administracija · uređivanje probne verzije</summary>
-    <p class="small">Ova probna verzija čuva podatke samo u pregledaču na ovom uređaju. Nije javna baza, nema korisničke naloge i ne štiti VIP sadržaj. Za bezbedan VIP pristup svim korisnicima potreban je serverski sistem i administratorska prijava.</p>
-    <label>Logo brenda – izaberi sliku iz telefona</label><input id="logoFile" type="file" accept="image/*">
-    <label>Tvoja profilna fotografija – izaberi sliku iz telefona</label><input id="portraitFile" type="file" accept="image/*">
-    <h3 style="font-size:14px;color:var(--lime)">Besplatni tip</h3>
-    <label>Utakmica</label><input id="ff" placeholder="Tim A – Tim B">
-    <div class="grid"><div><label>Prognoza</label><input id="fm" placeholder="1X"></div><div><label>Kvota</label><input id="fo" placeholder="1.45"></div></div>
-    <label>Vreme početka</label><input id="ft" placeholder="18:00">
-    <h3 style="font-size:14px;color:var(--gold)">VIP tip – ručni unos</h3>
-    <label>Utakmica</label><input id="vf" placeholder="Tim C – Tim D">
-    <div class="grid"><div><label>VIP prognoza</label><input id="vm" placeholder="GG"></div><div><label>VIP kvota</label><input id="vo" placeholder="1.80"></div></div>
-    <label>Vreme početka</label><input id="vt" placeholder="20:45">
-    <button class="darkbtn" onclick="publishDemo()">Sačuvaj današnje tipove</button>
-    <h3 style="font-size:14px;margin-top:20px">Ažuriraj rezultat poslednjeg tipa</h3>
-    <select id="result"><option value="pending">Na čekanju</option><option value="win">Dobitan</option><option value="loss">Gubitan</option><option value="void">Poništen</option></select>
-    <button class="darkbtn" onclick="updateResult()">Sačuvaj rezultat i arhivu</button>
-  </details>
-  <p class="small">Sadržaj je informativna sportska prognoza, a ne garancija dobitka. Klađenje nosi rizik gubitka novca. Samo za punoletne. Igraj odgovorno.</p>
+<p class="today" id="today"></p>
+<div id="message" class="notice hidden" role="status"></div>
+
+<section class="card">
+ <div class="head"><span class="label free">● FREE TIP DANA</span><span class="pill">Dostupno svima</span></div>
+ <div class="fixture" id="freeFixture">Današnji tip još nije objavljen</div>
+ <div class="line"><span>Prognoza</span><strong id="freeMarket">—</strong></div>
+ <div class="line"><span>Kvota</span><strong id="freeOdds">—</strong></div>
+ <div class="line"><span>Početak utakmice</span><strong id="freeTime">—</strong></div>
+</section>
+
+<section class="card">
+ <div class="head"><span class="label vip">◆ VIP TIP DANA</span><span class="pill">Za aktivne pretplatnike</span></div>
+ <div class="fixture" id="vipFixture">VIP utakmica</div>
+ <div id="vipLocked"><p class="small locked">🔒 Prognoza i kvota dostupne su samo aktivnim VIP članovima.</p></div>
+ <div id="vipUnlocked" class="hidden">
+  <div class="line"><span>Prognoza</span><strong id="vipMarket">—</strong></div>
+  <div class="line"><span>Kvota</span><strong id="vipOdds">—</strong></div>
+  <div class="line"><span>Početak utakmice</span><strong id="vipTime">—</strong></div>
+ </div>
+ <p class="small">VIP članstvo: 299 RSD za 7 dana. Pristup se aktivira nakon ručne potvrde uplate.</p>
+</section>
+
+<section class="card" id="accountCard">
+ <div class="head"><span class="label">👤 NALOG I VIP ČLANSTVO</span><span class="pill" id="authState">Niste prijavljeni</span></div>
+ <div id="authForms">
+  <div id="signupForm">
+   <label for="signupEmail">Email adresa</label><input id="signupEmail" type="email" autocomplete="email" placeholder="vas@email.com">
+   <label for="signupPassword">Lozinka (najmanje 6 znakova)</label><input id="signupPassword" type="password" autocomplete="new-password">
+   <button class="goldbtn" id="signupBtn">Napravi nalog</button>
+  </div>
+  <div id="loginForm">
+   <label for="loginEmail">Email za prijavu</label><input id="loginEmail" type="email" autocomplete="email" placeholder="vas@email.com">
+   <label for="loginPassword">Lozinka</label><input id="loginPassword" type="password" autocomplete="current-password">
+   <button class="darkbtn" id="loginBtn">Prijavi se</button>
+  </div>
+ </div>
+ <div id="signedIn" class="hidden">
+  <p class="small" id="signedEmail"></p><p id="membershipState" class="notice">Proveravam članstvo…</p>
+  <button class="darkbtn" id="logoutBtn">Odjavi se</button>
+ </div>
+</section>
+
+<section class="card" id="paymentCard">
+ <div class="head"><span class="label vip">◆ ZAHTEV ZA VIP ČLANSTVO</span><span class="pill">299 RSD / 7 dana</span></div>
+ <p class="small">Prvo se prijavite ili napravite nalog. Zatim izvršite uplatu prema instrukcijama koje vam je dostavio administrator i ovde pošaljite podatke za proveru. VIP pristup nije automatski i aktivira se tek nakon ručnog odobrenja.</p>
+ <label for="paymentInfo">Podaci o uplati (npr. ime uplatioca, vreme i referenca transakcije)</label>
+ <textarea id="paymentInfo" placeholder="Unesite podatke koji će pomoći administratoru da pronađe uplatu."></textarea>
+ <button class="goldbtn" id="requestBtn">Pošalji zahtev za proveru uplate</button>
+ <div id="myRequests" class="small"></div>
+</section>
+
+<section class="card">
+ <div class="head"><span class="label">📊 REZULTATI I ARHIVA</span><span class="pill">Evidencija</span></div>
+ <div id="archive" class="small">Još nema unetih završenih tipova.</div>
+</section>
+
+<section class="card hidden" id="adminPanel">
+ <div class="head"><span class="label vip">⚙ ADMINISTRACIJA</span><span class="pill">Administrator</span></div>
+ <h3>Objavi besplatni tip</h3>
+ <label>Utakmica</label><input id="ff" placeholder="Tim A – Tim B">
+ <div class="grid"><div><label>Prognoza</label><input id="fm" placeholder="1X"></div><div><label>Kvota</label><input id="fo" placeholder="1.45"></div></div>
+ <label>Vreme početka</label><input id="ft" placeholder="18:00">
+ <button class="darkbtn" id="saveFreeBtn">Sačuvaj besplatni tip</button>
+ <hr style="border-color:var(--line);margin:20px 0">
+ <h3>Objavi VIP tip</h3>
+ <label>Utakmica (naziv je javan)</label><input id="vf" placeholder="Tim C – Tim D">
+ <div class="grid"><div><label>VIP prognoza</label><input id="vm" placeholder="GG"></div><div><label>VIP kvota</label><input id="vo" placeholder="1.80"></div></div>
+ <label>Vreme početka</label><input id="vt" placeholder="20:45">
+ <button class="goldbtn" id="saveVipBtn">Sačuvaj VIP tip</button>
+ <hr style="border-color:var(--line);margin:20px 0">
+ <h3>Zahtevi za članstvo</h3><div id="adminRequests" class="small">Učitavam…</div>
+ <p class="small">Odobravanje aktivira članstvo na 7 dana od trenutka odobrenja.</p>
+</section>
+
+<p class="small">Sadržaj je informativna sportska prognoza, a ne garancija dobitka. Klađenje nosi rizik gubitka novca. Samo za punoletne. Igraj odgovorno.</p>
 </main>
 <footer>© Milica Geluk · Football Tips</footer>
-<script>
-const $=id=>document.getElementById(id);
-$('today').textContent=new Date().toLocaleDateString('sr-RS',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-function imgUpload(input,view,key){$(input).addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{localStorage.setItem(key,rd.result);$(view).src=rd.result;$(view).style.display='block'};rd.readAsDataURL(f)})}
-imgUpload('logoFile','logoView','mg_logo');imgUpload('portraitFile','portraitView','mg_portrait');
-function load(){const im=localStorage.getItem('mg_logo');if(im){$('logoView').src=im;$('logoView').style.display='block'}const po=localStorage.getItem('mg_portrait');if(po){$('portraitView').src=po;$('portraitView').style.display='block'}
-const d=JSON.parse(localStorage.getItem('mg_day')||'null');if(d){$('freeFixture').textContent=d.ff;$('freeMarket').textContent=d.fm;$('freeOdds').textContent=d.fo;$('freeTime').textContent=d.ft;$('vipFixture').textContent=d.vf}
-renderArchive()}
-function publishDemo(){const d={date:new Date().toLocaleDateString('sr-RS'),ff:$('ff').value.trim(),fm:$('fm').value.trim(),fo:$('fo').value.trim(),ft:$('ft').value.trim(),vf:$('vf').value.trim(),vm:$('vm').value.trim(),vo:$('vo').value.trim(),vt:$('vt').value.trim(),result:'pending'};if(!d.ff||!d.fm||!d.fo||!d.vf||!d.vm||!d.vo){alert('Popuni utakmicu, prognozu i kvotu za oba tipa.');return}localStorage.setItem('mg_day',JSON.stringify(d));load();alert('Tipovi su sačuvani samo u ovom pregledaču.')}
-function updateResult(){const d=JSON.parse(localStorage.getItem('mg_day')||'null');if(!d){alert('Prvo unesi današnje tipove.');return}d.result=$('result').value;let a=JSON.parse(localStorage.getItem('mg_archive')||'[]');a.unshift(d);localStorage.setItem('mg_archive',JSON.stringify(a.slice(0,60)));localStorage.removeItem('mg_day');load();alert('Rezultat je dodat u lokalnu arhivu.')}
-function renderArchive(){const a=JSON.parse(localStorage.getItem('mg_archive')||'[]');if(!a.length){$('archive').textContent='Još nema unetih završenih tipova.';return}$('archive').innerHTML=a.map(x=>`<div class="archiveItem"><b>${x.date}</b> · ${escapeHtml(x.ff)} — ${escapeHtml(x.fm)} @ ${escapeHtml(x.fo)}<br><span class="status ${x.result==='win'?'win':x.result==='loss'?'loss':'pending'}">${x.result==='win'?'DOBITAN':x.result==='loss'?'GUBITAN':x.result==='void'?'PONIŠTEN':'NA ČEKANJU'}</span></div>`).join('')}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-load();
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const SUPABASE_URL = 'https://qgwyohdbiojdstxfijbr.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_RniLfCZusyFYAeWxpMuTzA_vCGooIua';
+const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const $ = id => document.getElementById(id);
+let currentUser = null;
+let isAdmin = false;
+
+$('today').textContent = new Date().toLocaleDateString('sr-RS',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+function message(text, type=''){const el=$('message');el.textContent=text;el.className='notice '+type;}
+function clearMessage(){ $('message').className='notice hidden'; }
+function safe(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function showAuth(user){
+ currentUser=user;
+ $('authForms').classList.toggle('hidden',!!user);
+ $('signedIn').classList.toggle('hidden',!user);
+ $('authState').textContent=user?'Prijavljeni ste':'Niste prijavljeni';
+ $('signedEmail').textContent=user?.email||'';
+ $('paymentCard').classList.toggle('hidden',!user);
+ if(!user){$('vipLocked').classList.remove('hidden');$('vipUnlocked').classList.add('hidden');$('adminPanel').classList.add('hidden');isAdmin=false;}
+}
+async function loadTips(){
+ const {data:free,error:fe}=await supabase.from('free_tips').select('*').order('created_at',{ascending:false}).limit(1).maybeSingle();
+ if(fe){console.error(fe);return;}
+ if(free){$('freeFixture').textContent=free.fixture;$('freeMarket').textContent=free.market;$('freeOdds').textContent=free.odds;$('freeTime').textContent=free.start_time||'—';}
+ // VIP sadržaj tražimo tek nakon provere aktivnog članstva ili administratorske uloge.
+ if(currentUser){
+  const {data:profile,error:pe}=await supabase.from('profiles').select('role,membership_expires_at').eq('id',currentUser.id).maybeSingle();
+  const expiry=profile?.membership_expires_at?new Date(profile.membership_expires_at):null;
+  const canSeeVip=profile?.role==='admin'||(expiry && expiry>new Date());
+  if(!pe && canSeeVip){
+   const {data:vip,error:ve}=await supabase.from('vip_tips').select('*').order('created_at',{ascending:false}).limit(1).maybeSingle();
+   if(ve) console.error(ve);
+   if(vip){$('vipFixture').textContent=vip.fixture;$('vipMarket').textContent=vip.market;$('vipOdds').textContent=vip.odds;$('vipTime').textContent=vip.start_time||'—';}
+  }
+ }
+ const {data:archive}=await supabase.from('tip_archive').select('*').order('created_at',{ascending:false}).limit(50);
+ $('archive').innerHTML=archive?.length?archive.map(x=>`<div class="item"><b>${safe(new Date(x.created_at).toLocaleDateString('sr-RS'))}</b> · ${safe(x.fixture)} — ${safe(x.market)} @ ${safe(x.odds)}<br><b>${safe(x.result)}</b></div>`).join(''):'Još nema unetih završenih tipova.';
+}
+async function loadMembership(){
+ if(!currentUser)return;
+ const {data:profile,error}=await supabase.from('profiles').select('role,membership_expires_at').eq('id',currentUser.id).maybeSingle();
+ if(error){message('Nije moguće učitati profil. Proverite da li je SQL podešavanje završeno.','error');return;}
+ isAdmin=profile?.role==='admin';
+ $('adminPanel').classList.toggle('hidden',!isAdmin);
+ const expiry=profile?.membership_expires_at?new Date(profile.membership_expires_at):null;
+ const active=expiry && expiry>new Date();
+ $('membershipState').textContent=isAdmin?'Administratorski nalog.':active?`VIP članstvo aktivno do ${expiry.toLocaleString('sr-RS')}.`:'VIP članstvo nije aktivno.';
+ $('vipLocked').classList.toggle('hidden',!!active||isAdmin);
+ $('vipUnlocked').classList.toggle('hidden',!active&&!isAdmin);
+ await loadMyRequests();
+ if(isAdmin) await loadAdminRequests();
+}
+async function loadMyRequests(){
+ const {data,error}=await supabase.from('membership_requests').select('created_at,status,admin_note').order('created_at',{ascending:false}).limit(5);
+ if(error){$('myRequests').textContent='';return;}
+ $('myRequests').innerHTML=data?.length?'<p><b>Moji zahtevi:</b></p>'+data.map(r=>`<div class="item">${safe(new Date(r.created_at).toLocaleString('sr-RS'))} — <b>${safe(r.status)}</b>${r.admin_note?' · '+safe(r.admin_note):''}</div>`).join(''):'';
+}
+async function loadAdminRequests(){
+ const {data,error}=await supabase.from('membership_requests').select('id,user_id,payment_info,created_at,status').eq('status','pending').order('created_at',{ascending:true});
+ if(error){$('adminRequests').textContent='Greška pri učitavanju zahteva.';return;}
+ $('adminRequests').innerHTML=data?.length?data.map(r=>`<div class="item"><b>${safe(r.user_id)}</b><br>${safe(r.payment_info)}<br><span class="muted">${safe(new Date(r.created_at).toLocaleString('sr-RS'))}</span><button class="goldbtn" data-approve="${r.id}">Odobri 7 dana</button><button class="darkbtn danger" data-reject="${r.id}">Odbij zahtev</button></div>`).join(''):'Nema zahteva na čekanju.';
+ document.querySelectorAll('[data-approve]').forEach(b=>b.addEventListener('click',()=>reviewRequest(b.dataset.approve,'approved')));
+ document.querySelectorAll('[data-reject]').forEach(b=>b.addEventListener('click',()=>reviewRequest(b.dataset.reject,'rejected')));
+}
+async function reviewRequest(id,status){
+ const {error}=await supabase.from('membership_requests').update({status,reviewed_at:new Date().toISOString()}).eq('id',id);
+ if(error){message('Nije uspelo ažuriranje zahteva: '+error.message,'error');return;}
+ message(status==='approved'?'Zahtev je odobren. Članstvo je aktivirano.':'Zahtev je odbijen.','success');
+ await loadAdminRequests();await loadMembership();
+}
+$('signupBtn').addEventListener('click',async()=>{
+ clearMessage();const email=$('signupEmail').value.trim(),password=$('signupPassword').value;
+ if(!email||password.length<6){message('Unesite ispravan email i lozinku od najmanje 6 znakova.','error');return;}
+ const {data,error}=await supabase.auth.signUp({email,password});
+ if(error){message(error.message,'error');return;}
+ if(data.session){showAuth(data.user);await loadMembership();message('Nalog je napravljen.','success');}
+ else message('Nalog je napravljen. Proverite email i potvrdite registraciju, pa se prijavite.','success');
+});
+$('loginBtn').addEventListener('click',async()=>{
+ clearMessage();const {data,error}=await supabase.auth.signInWithPassword({email:$('loginEmail').value.trim(),password:$('loginPassword').value});
+ if(error){message(error.message,'error');return;}showAuth(data.user);await loadMembership();await loadTips();message('Uspešno ste prijavljeni.','success');
+});
+$('logoutBtn').addEventListener('click',async()=>{await supabase.auth.signOut();showAuth(null);message('Odjavljeni ste.');});
+$('requestBtn').addEventListener('click',async()=>{
+ const info=$('paymentInfo').value.trim();if(!info){message('Unesite podatke o uplati.','error');return;}
+ const {error}=await supabase.from('membership_requests').insert({payment_info:info});
+ if(error){message('Zahtev nije poslat: '+error.message,'error');return;}
+ $('paymentInfo').value='';message('Zahtev je poslat. VIP pristup će biti aktiviran nakon ručne provere uplate.','success');await loadMyRequests();if(isAdmin)await loadAdminRequests();
+});
+$('saveFreeBtn').addEventListener('click',async()=>{
+ const row={fixture:$('ff').value.trim(),market:$('fm').value.trim(),odds:$('fo').value.trim(),start_time:$('ft').value.trim()};
+ if(!row.fixture||!row.market||!row.odds){message('Popunite utakmicu, prognozu i kvotu.','error');return;}
+ const {error}=await supabase.from('free_tips').insert(row);if(error){message(error.message,'error');return;}message('Besplatni tip je objavljen.','success');await loadTips();
+});
+$('saveVipBtn').addEventListener('click',async()=>{
+ const row={fixture:$('vf').value.trim(),market:$('vm').value.trim(),odds:$('vo').value.trim(),start_time:$('vt').value.trim()};
+ if(!row.fixture||!row.market||!row.odds){message('Popunite utakmicu, prognozu i kvotu.','error');return;}
+ const {error}=await supabase.from('vip_tips').insert(row);if(error){message(error.message,'error');return;}message('VIP tip je sačuvan.','success');await loadTips();
+});
+const {data:{session}}=await supabase.auth.getSession();
+if(session){showAuth(session.user);await loadMembership();}else showAuth(null);
+await loadTips();
+supabase.auth.onAuthStateChange((_event,session)=>{showAuth(session?.user||null);if(session?.user)setTimeout(()=>loadMembership(),0);});
 </script>
-</body></html>
+</body>
+</html>
